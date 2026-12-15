@@ -1,43 +1,43 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>পিক্সেল পয়েন্ট টেলিকম | মোবাইল ও গ্যাজেট এক্সেসরিজ</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; padding-bottom: 65px; }
-        header { background: #0f172a; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; }
-        .brand h1 { font-size: 22px; color: #38bdf8; }
-        .brand p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
-        button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 600; transition: 0.2s; font-size: 14px; }
-        .btn-cart { background: #2563eb; color: white; }
-        .btn-cart:hover { background: #1d4ed8; }
-        .banner { background: #dcfce7; color: #166534; text-align: center; padding: 10px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0; }
-        .search-box { max-width: 700px; margin: 20px auto; padding: 0 15px; }
-        .search-box input { width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; }
-        .search-box input:focus { border-color: #2563eb; }
-        .products { max-width: 1200px; margin: 0 auto 40px; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-        .card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
-        .card img { width: 100%; height: 180px; object-fit: contain; border-radius: 6px; margin-bottom: 10px; background: #f8fafc; }
-        .card h3 { font-size: 16px; margin-bottom: 6px; color: #1e293b; }
-        .price { font-size: 18px; font-weight: 700; color: #16a34a; margin-bottom: 12px; }
-        .btn-add { background: #0f172a; color: white; width: 100%; padding: 10px; }
-        .btn-add:hover { background: #2563eb; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: center; padding: 15px; }
-        .modal-content { background: white; width: 100%; max-width: 450px; border-radius: 10px; padding: 20px; max-height: 90vh; overflow-y: auto; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
-        .close-btn { background: #ef4444; color: white; padding: 4px 10px; font-size: 16px; }
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
-        .form-group { margin-top: 12px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-        .summary { background: #f8fafc; padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 14px; line-height: 1.6; }
-        .btn-order { background: #16a34a; color: white; width: 100%; padding: 12px; font-size: 16px; margin-top: 15px; }
-        .btn-order:hover { background: #15803d; }
-        footer { background: #0f172a; color: white; text-align: center; padding: 25px 15px; font-size: 14px; line-height: 1.7; }
-        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 150; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পিক্সেল পয়েন্ট টেলিকম | মোবাইল ও গ্যাজেট এক্সেসরিজ</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; padding-bottom: 65px; }
+header { background: #0f172a; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; }
+.brand h1 { font-size: 22px; color: #38bdf8; }
+.brand p { font-size: 13px; color: #cbd5e1; margin-top: 2px; }
+button { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 600; transition: 0.2s; font-size: 14px; }
+.btn-cart { background: #2563eb; color: white; }
+.btn-cart:hover { background: #1d4ed8; }
+.banner { background: #dcfce7; color: #166534; text-align: center; padding: 10px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #bbf7d0; }
+.search-box { max-width: 700px; margin: 20px auto; padding: 0 15px; }
+.search-box input { width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; outline: none; }
+.search-box input:focus { border-color: #2563eb; }
+.products { max-width: 1200px; margin: 0 auto 40px; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.card img { width: 100%; height: 180px; object-fit: contain; border-radius: 6px; margin-bottom: 10px; background: #f8fafc; }
+.card h3 { font-size: 16px; margin-bottom: 6px; color: #1e293b; }
+.price { font-size: 18px; font-weight: 700; color: #16a34a; margin-bottom: 12px; }
+.btn-add { background: #0f172a; color: white; width: 100%; padding: 10px; }
+.btn-add:hover { background: #2563eb; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; justify-content: center; align-items: center; padding: 15px; }
+.modal-content { background: white; width: 100%; max-width: 450px; border-radius: 10px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; }
+.close-btn { background: #ef4444; color: white; padding: 4px 10px; font-size: 16px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+.form-group { margin-top: 12px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+.summary { background: #f8fafc; padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 14px; line-height: 1.6; }
+.btn-order { background: #16a34a; color: white; width: 100%; padding: 12px; font-size: 16px; margin-top: 15px; }
+.btn-order:hover { background: #15803d; }
+footer { background: #0f172a; color: white; text-align: center; padding: 25px 15px; font-size: 14px; line-height: 1.7; }
+.wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 150; }
+</style>
 </head>
 <body>
 
@@ -117,43 +117,52 @@
 <a href="https://wa.me" target="_blank" class="wa-float">💬 WhatsApp এ কথা বলুন</a>
 
 <script>
-    const products = [
-        { id: 1, name: "iPOWER ফাস্ট চার্জার (১ বছর গ্যারান্টি)", price: 450, img: "p1.jpg" },
-        { id: 2, name: "সুপার ফাস্ট চার্জার অ্যাডাপ্টার", price: 550, img: "p2.jpg" },
-        { id: 3, name: "টাইপ-সি ফাস্ট চার্জার সেট", price: 600, img: "p3.jpg" },
-        { id: 4, name: "অরিজিনাল ডাটা ও চার্জিং ক্যাবল", price: 250, img: "p4.jpg" },
-        { id: 5, name: "হাই-স্পিড টাইপ-সি ক্যাবল", price: 300, img: "p5.jpg" },
-        { id: 6, name: "আইফোন লাইটনিং ফাস্ট ক্যাবল", price: 350, img: "p6.jpg" },
-        { id: 7, name: "ওয়্যারলেস ব্লুটুথ ইয়ারবাডস", price: 1150, img: "p7.jpg" },
-        { id: 8, name: "প্রিমিয়াম নেকব্যান্ড ইয়ারফোন", price: 850, img: "p8.jpg" },
-        { id: 9, name: "বেস বুস্টেড ওয়্যার্ড ইয়ারফোন", price: 320, img: "p9.jpg" },
-        { id: 10, name: "মিনি পোর্টেবল ব্লুটুথ স্পিকার", price: 950, img: "p10.jpg" },
-        { id: 11, name: "১০,০০০ mAh ফাস্ট পাওয়ার ব্যাংক", price: 1450, img: "p11.jpg" },
-        { id: 12, name: "২০,০০০ mAh পাওয়ার ব্যাংক", price: 2100, img: "p12.jpg" },
-        { id: 13, name: "স্মার্ট ওয়াচ সিরিজ প্রো", price: 1650, img: "p13.jpg" },
-        { id: 14, name: "মোবাইল গেমিং কুলার ফ্যান", price: 650, img: "p14.jpg" },
-        { id: 15, name: "অ্যাডজাস্টেবল ডেস্কটপ মোবাইল স্ট্যান্ড", price: 280, img: "p15.jpg" },
-        { id: 16, name: "কার ফাস্ট চার্জার ডুয়াল পোর্ট", price: 480, img: "p16.jpg" },
-        { id: 17, name: "OTG কনভার্টার অ্যাডাপ্টার", price: 150, img: "p17.jpg" },
-        { id: 18, name: "টাইপ-সি টু ৩.৫ মিমি অডিও কনভার্টার", price: 220, img: "p18.jpg" },
-        { id: 19, name: "মোবাইল ট্রাইপড ও সেলফি স্টিক", price: 550, img: "p19.jpg" },
-        { id: 20, name: "মিনি এলইডি রিং লাইট", price: 450, img: "p20.jpg" },
-        { id: 21, name: "হাই-স্পিড মেমোরি কার্ড (৬৪ জিবি)", price: 750, img: "p21.jpg" },
-        { id: 22, name: "পেনড্রাইভ ইউএসবি ৩.০ (৬৪ জিবি)", price: 700, img: "p22.jpg" },
-        { id: 23, name: "মাল্টি-পোর্ট ইউএসবি হাব", price: 500, img: "p23.jpg" }
-    ];
+const products = [
+    { id: 1, name: "iPOWER ফাস্ট চার্জার (১ বছর গ্যারান্টি)", price: 450, img: "p1.jpg" },
+    { id: 2, name: "সুপার ফাস্ট চার্জার অ্যাডাপ্টার", price: 550, img: "p2.jpg" },
+    { id: 3, name: "টাইপ-সি ফাস্ট চার্জার সেট", price: 600, img: "p3.jpg" },
+    { id: 4, name: "অরিজিনাল ডাটা ও চার্জিং ক্যাবল", price: 250, img: "p4.jpg" },
+    { id: 5, name: "হাই-স্পিড টাইপ-সি ক্যাবল", price: 300, img: "p5.jpg" },
+    { id: 6, name: "আইফোন লাইটনিং ফাস্ট ক্যাবল", price: 350, img: "p6.jpg" },
+    { id: 7, name: "ওয়্যারলেস ব্লুটুথ ইয়ারবাডস", price: 1150, img: "p7.jpg" },
+    { id: 8, name: "প্রিমিয়াম নেকব্যান্ড ইয়ারফোন", price: 850, img: "p8.jpg" },
+    { id: 9, name: "বেস বুস্টেড ওয়্যার্ড ইয়ারফোন", price: 320, img: "p9.jpg" },
+    { id: 10, name: "মিনি পোর্টেবল ব্লুটুথ স্পিকার", price: 950, img: "p10.jpg" },
+    { id: 11, name: "১০,০০০ mAh ফাস্ট পাওয়ার ব্যাংক", price: 1450, img: "p11.jpg" },
+    { id: 12, name: "২০,০০০ mAh পাওয়ার ব্যাংক", price: 2100, img: "p12.jpg" },
+    { id: 13, name: "স্মার্ট ওয়াচ সিরিজ প্রো", price: 1650, img: "p13.jpg" },
+    { id: 14, name: "মোবাইল গেমিং কুলার ফ্যান", price: 650, img: "p14.jpg" },
+    { id: 15, name: "অ্যাডজাস্টেবল ডেস্কটপ মোবাইল স্ট্যান্ড", price: 280, img: "p15.jpg" },
+    { id: 16, name: "কার ফাস্ট চার্জার ডুয়াল পোর্ট", price: 480, img: "p16.jpg" },
+    { id: 17, name: "OTG কনভার্টার অ্যাডাপ্টার", price: 150, img: "p17.jpg" },
+    { id: 18, name: "টাইপ-সি টু ৩.৫ মিমি অডিও কনভার্টার", price: 220, img: "p18.jpg" },
+    { id: 19, name: "মোবাইল ট্রাইপড ও সেলফি স্টিক", price: 550, img: "p19.jpg" },
+    { id: 20, name: "মিনি এলইডি রিং লাইট", price: 450, img: "p20.jpg" },
+    { id: 21, name: "হাই-স্পিড মেমোরি কার্ড (৬৪ জিবি)", price: 750, img: "p21.jpg" },
+    { id: 22, name: "পেনড্রাইভ ইউএসবি ৩.০ (৬৪ জিবি)", price: 700, img: "p22.jpg" },
+    { id: 23, name: "মাল্টি-পোর্ট ইউএসবি হাব", price: 500, img: "p23.jpg" }
+];
 
-    let cart = [];
+let cart = [];
 
-    function renderProducts(list) {
-        const container = document.getElementById('product-list');
-        container.innerHTML = '';
-        list.forEach(p => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = '<div><img src="' + p.img + '" alt="' + p.name + '"><h3>' + p.name + '</h3></div><div><div class="price">' + p.price + ' টাকা</div><button class="btn-add" onclick="addToCart(' + p.id + ')">+ কার্টে যোগ করুন</button></div>';
-            container.appendChild(card);
-        });
+function renderProducts(list) {
+    const container = document.getElementById('product-list');
+    container.innerHTML = '';
+    for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = '<div><img src="' + p.img + '" alt="' + p.name + '"><h3>' + p.name + '</h3></div><div><div class="price">' + p.price + ' টাকা</div><button class="btn-add" onclick="addToCart(' + p.id + ')">+ কার্টে যোগ করুন</button></div>';
+        container.appendChild(card);
     }
+}
 
-    function filterProducts() {
+function filterProducts() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = products.filter(function(p) { return p.name.toLowerCase().includes(q); });
+    renderProducts(filtered);
+}
+
+function addToCart(id) {
+    const item = products.find(function(p) { return p.id === id; });
+    const existing = cart.find(function(c) { return c.id === id; });
