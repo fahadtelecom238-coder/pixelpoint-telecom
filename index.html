@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পিক্সেল পয়েন্ট টেলিকম | মোবাইল ও গ্যাজেট এক্সেসরিজ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a; --accent: #2563eb; --accent-hover: #1d4ed8;
+      --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --border: #e2e8f0; --success: #16a34a; --wa: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 65px; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .header-inner {
+      max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-svg { width: 46px; height: 46px; border-radius: 10px; background: #fff; padding: 4px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.4rem; font-weight: 700; color: #38bdf8; line-height: 1.2; }
+    .brand p { font-size: 0.85rem; color: #cbd5e1; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .admin-toggle-btn {
+      background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .admin-toggle-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .cart-btn {
+      background: var(--accent); color: #fff; border: none; padding: 9px 16px;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .cart-btn:hover { background: var(--accent-hover); }
+    .badge-count {
+      background: #fff; color: var(--accent); padding: 1px 8px; border-radius: 999px; font-weight: 700;
+    }
+    .notice-bar {
+      background: #dcfce7; color: #166534; text-align: center; padding: 10px 16px;
+      font-weight: 600; font-size: 0.95rem; border-bottom: 1px solid #bbf7d0;
+    }
+    .admin-banner {
+      display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 14px 16px; text-align: center;
+    }
+    .admin-banner.show { display: block; }
+    .admin-banner p { color: #92400e; font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; }
+    .export-btn {
+      background: #0f172a; color: #fff; border: none; padding: 10px 20px; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    .container { max-width: 1180px; margin: 22px auto; padding: 0 16px; }
+    .search-filter { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+    .search-box {
+      width: 100%; padding: 12px 16px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 1rem; background: #fff;
+    }
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn {
+      padding: 7px 14px; border: 1px solid var(--border); background: #fff;
+      border-radius: 999px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--text);
+    }
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.09); }
+    .img-box {
+      width: 100%; height: 195px; background: #0f172a; position: relative;
+      display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .upload-photo-label {
+      display: none; position: absolute; bottom: 8px; right: 8px;
+      background: rgba(15, 23, 42, 0.9); color: #fff; padding: 6px 11px;
+      border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .admin-active .upload-photo-label { display: inline-block; }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .cat-tag {
+      display: inline-block; font-size: 0.75rem; background: #eff6ff; color: var(--accent);
+      padding: 2px 8px; border-radius: 6px; font-weight: 600; margin-bottom: 6px;
+    }
+    .warranty-tag {
+      display: inline-block; font-size: 0.75rem; background: #dcfce7; color: #15803d;
+      padding: 2px 8px; border-radius: 6px; font-weight: 600; margin-left: 4px;
+    }
+    .prod-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin: 4px 0; }
+    .prod-price { font-size: 1.22rem; font-weight: 700; color: var(--accent); }
+    .variant-select {
+      width: 100%; padding: 7px 10px; margin-top: 8px; border-radius: 8px;
+      border: 1px solid var(--border); font-size: 0.9rem; background: #f8fafc;
+    }
+    .add-btn {
+      width: 100%; padding: 10px; background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 12px;
+    }
+    .add-btn:hover { background: var(--accent); }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; justify-content: flex-end; z-index: 200;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      background: #fff; width: 100%; max-width: 440px; height: 100%;
+      overflow-y: auto; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 26px; height: 26px; border: 1px solid var(--border); background: #f1f5f9;
+      border-radius: 6px; cursor: pointer; font-weight: 700;
+    }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+    }
+    .summary-box {
+      background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-top: 14px;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.95rem; }
+    .summary-total { font-weight: 700; font-size: 1.1rem; color: var(--primary); border-top: 1px solid var(--border); padding-top: 6px; }
+    .payment-info {
+      background: #fff1f2; border: 1px solid #fecdd3; padding: 10px; border-radius: 8px;
+      margin-top: 10px; font-size: 0.9rem; display: none;
+    }
+    .order-btn {
+      width: 100%; padding: 12px; background: var(--success); color: #fff; border: none;
+      border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 14px;
+    }
+    .wa-float {
+      position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: #fff;
+      padding: 12px 18px; border-radius: 999px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45); z-index: 150; display: flex; align-items: center; gap: 8px;
+    }
+    footer {
+      background: var(--primary); color: #cbd5e1; text-align: center; padding: 28px 16px; margin-top: 44px;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#0F172A"/>
+        <rect x="14" y="14" width="14" height="14" rx="3" fill="#38BDF8"/>
+        <rect x="32" y="14" width="18" height="14" rx="3" fill="#2563EB"/>
+        <rect x="14" y="32" width="14" height="18" rx="3" fill="#2563EB"/>
+        <circle cx="41" cy="41" r="7" fill="#38BDF8"/>
+      </svg>
+      <div class="brand">
+        <h1>পিক্সেল পয়েন্ট টেলিকম</h1>
+        <p>📍 চট্টগ্রাম মেডিকেল পূর্ব গেইট, চট্টগ্রাম | 📞 01923201258</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="admin-toggle-btn" id="adminBtn" onclick="toggleAdminMode()">📷 ছবি এডিট</button>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        🛒 কার্ট <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-bar">
+  ✅ সব চার্জারে ১ বছরের গ্যারান্টি প্রযোজ্য! | 🚚 ডেলিভারি: চট্টগ্রামের ভেতরে ৬০৳, বাইরে ১৩০৳
+</div>
+
+<div class="admin-banner" id="adminBanner">
+  <p>📷 যেকোনো পণ্যের ছবির নিচে <strong>"ছবি পরিবর্তন করুন"</strong> বাটনে ক্লিক করে গ্যালারি থেকে নিজস্ব ছবি বসাতে পারবেন:</p>
+  <button class="export-btn" onclick="downloadUpdatedHTML()">💾 নতুন index.html সেভ করুন</button>
+</div>
+
+<div class="container">
+  <div class="search-filter">
+    <input type="text" id="searchInput" class="search-box" placeholder="পণ্যের নাম লিখে খুঁজুন (যেমন: EXCEL, Charger, Cable, Earbuds, Speaker)..." oninput="renderProducts()">
+    <div class="categories" id="categoryButtons"></div>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<div class="overlay" id="cartOverlay">
+  <div class="drawer">
+    <div>
+      <div class="drawer-header">
+        <h3>আপনার অর্ডার কার্ট</h3>
+        <button class="close-btn" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+
+      <div id="checkoutSection" style="display:none;">
+        <div class="form-group">
+          <label>ডেলিভারি এলাকা নির্বাচন করুন:</label>
+          <select id="deliveryZone" onchange="updateSummary()">
+            <option value="60">চট্টগ্রামের ভেতরে (৬০ টাকা)</option>
+            <option value="130">চট্টগ্রামের বাইরে (১৩০ টাকা)</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>পণ্যের মূল্য:</span> <span id="subTotal">0 টাকা</span></div>
+          <div class="summary-row"><span>ডেলিভারি চার্জ:</span> <span id="deliveryFee">60 টাকা</span></div>
+          <div class="summary-row summary-total"><span>সর্বমোট বিল:</span> <span id="grandTotal">60 টাকা</span></div>
+        </div>
+
+        <div class="form-group">
+          <label>আপনার নাম *</label>
+          <input type="text" id="custName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর *</label>
+          <input type="tel" id="custPhone" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>সম্পূর্ণ ঠিকানা *</label>
+          <textarea id="custAddress" rows="2" placeholder="বাসা/রোড/এলাকার নাম লিখুন" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>পেমেন্ট মাধ্যম:</label>
+          <select id="payMethod" onchange="togglePaymentBox()">
+            <option value="Cash on Delivery">ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা)</option>
+            <option value="bKash">বিকাশ (bKash - 01923201258)</option>
+            <option value="Nagad">নগদ (Nagad - 01923201258)</option>
+          </select>
+        </div>
+
+        <div class="payment-info" id="paymentInfoBox">
+          <strong>পেমেন্ট নম্বর (বিকাশ / নগদ): 01923201258</strong><br>
+          উপরের নম্বরে টাকা পাঠিয়ে নিচে Transaction ID (TrxID) লিখুন:
+          <input type="text" id="trxId" placeholder="TrxID লিখুন (যেমন: 9H7A2K...)" style="margin-top:6px;">
+        </div>
+
+        <button class="order-btn" onclick="submitOrder()">অর্ডার কনফার্ম করুন (WhatsApp)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a class="wa-float" href="https://wa.me/8801923201258" target="_blank">💬 WhatsApp এ কথা বলুন</a>
+
+<footer>
+  <p><strong>পিক্সেল পয়েন্ট টেলিকম</strong></p>
+  <p>ঠিকানা: চট্টগ্রাম মেডিকেল পূর্ব গেইট, চট্টগ্রাম</p>
+  <p>ফোন / বিকাশ / নগদ: 01923201258</p>
+</footer>
+
+<script id="appScript">
+  const products = [{"id": 1, "name": "I POWER 12W CHARGER TYPE-C", "category": "চার্জার", "price": 340, "img": "images/p1.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 2, "name": "EXCEL 18W CHARGER", "category": "চার্জার", "price": 460, "img": "images/p2.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 3, "name": "EXCEL 21W CHARGER", "category": "চার্জার", "price": 510, "img": "images/p3.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 4, "name": "EXCEL 25W CHARGER", "category": "চার্জার", "price": 620, "img": "images/p4.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 5, "name": "EXCEL 33W CHARGER", "category": "চার্জার", "price": 780, "img": "images/p5.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 6, "name": "SHAHI PD FAST CHARGER SET 45W", "category": "চার্জার", "price": 1020, "img": "images/p6.jpg", "warranty": "১ বছরের গ্যারান্টি"}, {"id": 7, "name": "EXCEL 80W CABLE TYPE-C", "category": "কেবল", "price": 150, "img": "images/p7.jpg", "variants": ["Type-C", "Micro"]}, {"id": 8, "name": "EXCEL 80W CABLE MICRO", "category": "কেবল", "price": 130, "img": "images/p8.jpg", "variants": ["Micro", "Type-C"]}, {"id": 9, "name": "V MAX FAST CABLE 120W", "category": "কেবল", "price": 180, "img": "images/p9.jpg", "variants": ["Type-C", "Micro"]}, {"id": 10, "name": "VALDUS CABLE", "category": "কেবল", "price": 140, "img": "images/p10.jpg", "variants": ["Type-C", "Micro"]}, {"id": 11, "name": "REMAX 33W CABLE (TYPE-C + MICRO)", "category": "কেবল", "price": 150, "img": "images/p11.jpg", "variants": ["Type-C", "Micro"]}, {"id": 12, "name": "VALDUS IPHONE LIGHTNING CABLE", "category": "কেবল", "price": 180, "img": "images/p12.jpg", "badge": "iPhone / Lightning"}, {"id": 13, "name": "RIVO IPHONE LIGHTNING CABLE", "category": "কেবল", "price": 320, "img": "images/p13.jpg", "badge": "iPhone / Lightning"}, {"id": 14, "name": "AKG EARPHONE", "category": "হেডফোন", "price": 150, "img": "images/p14.jpg"}, {"id": 15, "name": "CREATIVE EARPHONE", "category": "হেডফোন", "price": 160, "img": "images/p15.jpg"}, {"id": 16, "name": "REMAX RM-510 EARPHONE", "category": "হেডফোন", "price": 280, "img": "images/p16.jpg"}, {"id": 17, "name": "VEN-DENS 10000mAh POWER BANK", "category": "পাওয়ার ব্যাংক", "price": 1080, "img": "images/p17.jpg"}, {"id": 18, "name": "VEN-DENS 20000mAh POWER BANK", "category": "পাওয়ার ব্যাংক", "price": 2100, "img": "images/p18.jpg"}, {"id": 19, "name": "ACTIVE NECKBAND", "category": "নেকব্যান্ড", "price": 1560, "img": "images/p19.jpg"}, {"id": 20, "name": "ONE PLUS EARBUDS", "category": "এয়ারবাডস", "price": 800, "img": "images/p20.jpg"}, {"id": 21, "name": "VMEX-T08 EARBUDS", "category": "এয়ারবাডস", "price": 580, "img": "images/p21.jpg"}, {"id": 22, "name": "VMEX-ID424 EARBUDS", "category": "এয়ারবাডস", "price": 700, "img": "images/p22.jpg"}, {"id": 23, "name": "PORTABLE WIRELESS SPEAKER 8 INCH", "category": "স্পিকার", "price": 3540, "img": "images/p23.jpg"}];
+
+  const categories = ["সব পণ্য", "চার্জার", "কেবল", "হেডফোন", "পাওয়ার ব্যাংক", "নেকব্যান্ড", "এয়ারবাডস", "স্পিকার"];
+  let selectedCategory = "সব পণ্য";
+  let cart = [];
+  let adminMode = false;
+
+  function toggleAdminMode() {
+    adminMode = !adminMode;
+    document.body.classList.toggle("admin-active", adminMode);
+    document.getElementById("adminBtn").classList.toggle("active", adminMode);
+    document.getElementById("adminBanner").classList.toggle("show", adminMode);
+  }
+
+  function handleImageUpload(id, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxW = 500;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL("image/jpeg", 0.82);
+        const prod = products.find(p => p.id === id);
+        if (prod) {
+          prod.img = compressed;
+          renderProducts();
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function downloadUpdatedHTML() {
+    const wasAdmin = adminMode;
+    if (wasAdmin) toggleAdminMode();
+
+    const docClone = document.documentElement.cloneNode(true);
+    const scriptEl = docClone.querySelector("#appScript");
+    const serializedProducts = JSON.stringify(products);
+    scriptEl.textContent = scriptEl.textContent.replace(
+      /const products = \[[\s\S]*?\];/,
+      `const products = ${serializedProducts};`
+    );
+
+    const finalHtml = "<!DOCTYPE html>
+" + docClone.outerHTML;
+    const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    a.click();
+
+    if (wasAdmin) toggleAdminMode();
+  }
+
+  function renderCategories() {
+    const container = document.getElementById("categoryButtons");
+    container.innerHTML = categories.map(cat =>
+      `<button class="cat-btn ${cat === selectedCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+    ).join("");
+  }
+
+  function setCategory(cat) {
+    selectedCategory = cat;
+    renderCategories();
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
+    const grid = document.getElementById("productGrid");
+    const filtered = products.filter(p => {
+      const matchCat = selectedCategory === "সব পণ্য" || p.category === selectedCategory;
+      const matchText = p.name.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="card">
+        <div class="img-box">
+          <img src="${p.img}" alt="${p.name}">
+          <label class="upload-photo-label">
+            📷 ছবি পরিবর্তন করুন
+            <input type="file" accept="image/*" style="display:none" onchange="handleImageUpload(${p.id}, this)">
+          </label>
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="cat-tag">${p.category}</span>
+            ${p.warranty ? `<span class="warranty-tag">✅ ${p.warranty}</span>` : ""}
+            ${p.badge ? `<span class="warranty-tag">${p.badge}</span>` : ""}
+            <div class="prod-title">${p.name}</div>
+            <div class="prod-price">${p.price} টাকা</div>
+            ${p.variants ? `
+              <select id="var-${p.id}" class="variant-select">
+                ${p.variants.map(v => `<option value="${v}">পোর্ট: ${v}</option>`).join("")}
+              </select>
+            ` : ""}
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+ কার্টে যোগ করুন</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addToCart(id) {
+    const prod = products.find(p => p.id === id);
+    const varSelect = document.getElementById(`var-${id}`);
+    const variant = varSelect ? varSelect.value : "";
+    const key = `${id}-${variant}`;
+
+    const existing = cart.find(item => item.key === key);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ key, name: prod.name, variant, price: prod.price, qty: 1 });
+    }
+    updateCartUI();
+  }
+
+  function changeQty(key, delta) {
+    const idx = cart.findIndex(item => item.key === key);
+    if (idx > -1) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    }
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("cartCount").innerText = count;
+
+    const itemsDiv = document.getElementById("cartItems");
+    const checkoutSec = document.getElementById("checkoutSection");
+
+    if (cart.length === 0) {
+      itemsDiv.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px 0;">আপনার কার্ট বর্তমানে খালি।</p>`;
+      checkoutSec.style.display = "none";
+      return;
+    }
+
+    checkoutSec.style.display = "block";
+    itemsDiv.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong> ${item.variant ? `(${item.variant})` : ""}<br>
+          <small>${item.price} টাকা × ${item.qty} = ${item.price * item.qty} টাকা</small>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+        </div>
+      </div>
+    `).join("");
+
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const sub = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const del = parseInt(document.getElementById("deliveryZone").value, 10);
+    document.getElementById("subTotal").innerText = `${sub} টাকা`;
+    document.getElementById("deliveryFee").innerText = `${del} টাকা`;
+    document.getElementById("grandTotal").innerText = `${sub + del} টাকা`;
+  }
+
+  function togglePaymentBox() {
+    const method = document.getElementById("payMethod").value;
+    document.getElementById("paymentInfoBox").style.display = (method === "bKash" || method === "Nagad") ? "block" : "none";
+  }
+
+  function toggleCart(open) {
+    document.getElementById("cartOverlay").classList.toggle("open", open);
+  }
+
+  function submitOrder() {
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const method = document.getElementById("payMethod").value;
+    const trxId = document.getElementById("trxId").value.trim();
+
+    if (!name || !phone || !address) {
+      alert("অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর এবং ঠিকানা লিখুন।");
+      return;
+    }
+    if ((method === "bKash" || method === "Nagad") && !trxId) {
+      alert("অনুগ্রহ করে বিকাশ বা নগদের Transaction ID (TrxID) লিখুন।");
+      return;
+    }
+
+    const sub = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const delSelect = document.getElementById("deliveryZone");
+    const del = parseInt(delSelect.value, 10);
+    const delText = delSelect.options[delSelect.selectedIndex].text;
+
+    let itemLines = cart.map((i, idx) => `${idx + 1}. ${i.name}${i.variant ? ' ['+i.variant+']' : ''} - ${i.qty} পিস (${i.price * i.qty}৳)`).join("\n");
+
+    const msg = `নতুন অর্ডার - পিক্সেল পয়েন্ট টেলিকম\n\n` +
+      `নাম: ${name}\nফোন: ${phone}\nঠিকানা: ${address}\n\n` +
+      `অর্ডারকৃত পণ্য:\n${itemLines}\n\n` +
+      `পণ্যের মূল্য: ${sub} টাকা\nডেলিভারি: ${delText}\nসর্বমোট বিল: ${sub + del} টাকা\n` +
+      `পেমেন্ট মাধ্যম: ${method}${trxId ? ' (TrxID: ' + trxId + ')' : ''}`;
+
+    const waUrl = `https://wa.me/8801923201258?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, "_blank");
+  }
+
+  renderCategories();
+  renderProducts();
+  updateCartUI();
+</script>
+</body>
+</html>
