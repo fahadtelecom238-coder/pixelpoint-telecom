@@ -131,3 +131,33 @@ b.innerHTML='';
 for(var i=0;i<cart.length;i++){
 var x=cart[i],r=document.createElement('div');r.className='cart-item';
 r.innerHTML='<span style="flex:1">'+x.n+'</span><div><button class="qbtn" onclick="chQ('+i+',-1)">-</button> <b>'+x.q+'</b> <button class="qbtn" onclick="chQ('+i+',1)">+</button></div><span style="min-width:55px;text-align:right">'+(x.p*x.q)+'৳</span>';
+b.appendChild(r);
+}}
+upSum();
+}
+function upSum(){var s=0;for(var i=0;i<cart.length;i++)s+=cart[i].p*cart[i].q;var d=parseInt(document.getElementById('da').value);document.getElementById('st').innerText=s;document.getElementById('dc').innerText=d;document.getElementById('gt').innerText=s+d;}
+function togTrx(){document.getElementById('tb').style.display=document.getElementById('pm').value.indexOf('ক্যাশ')>-1?'none':'block';}
+function cpNum(){navigator.clipboard.writeText('01923201258');alert('নম্বর কপি হয়েছে: 01923201258');}
+function chatWA(){var u='https://'+'wa.me/'+'8801923201258';window.location.href=u;}
+
+
+function sendWA(){
+if(!cart.length)return alert('আগে কার্টে পণ্য যোগ করুন!');
+var n=document.getElementById('cn').value.trim(),ph=document.getElementById('cp').value.trim(),ad=document.getElementById('ca').value.trim();
+if(!n||!ph||!ad)return alert('নাম, মোবাইল ও ঠিকানা লিখুন!');
+var da=document.getElementById('da').options[document.getElementById('da').selectedIndex].text,pm=document.getElementById('pm').value,tx=document.getElementById('ti').value.trim(),tot=document.getElementById('gt').innerText;
+var m='*নতুন অর্ডার - পিক্সেল পয়েন্ট টেলিকম*\n\n*নাম:* '+n+'\n*মোবাইল:* '+ph+'\n*ঠিকানা:* '+ad+'\n*ডেলিভারি:* '+da+'\n*পেমেন্ট:* '+pm+'\n';
+if(tx)m+='*TrxID:* '+tx+'\n';
+m+='\n*পণ্য:*\n';
+for(var i=0;i<cart.length;i++)m+='- '+cart[i].n+' ('+cart[i].q+' টি) = '+(cart[i].p*cart[i].q)+'৳\n';
+  m+='\n*সর্বমোট:* '+tot+' টাকা';
+
+var u='https://'+'wa.me/'+'8801923201258?text='+encodeURIComponent(m);window.location.href=u;
+
+
+
+}
+draw();
+</script>
+</body>
+</html>
