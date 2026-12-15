@@ -153,8 +153,8 @@ function sendWhatsAppOrder() {
   let m = '*নতুন অর্ডার - পিক্সেল পয়েন্ট টেলিকম*\n\n*নাম:* ' + n + '\n*মোবাইল:* ' + ph + '\n*ঠিকানা:* ' + ad + '\n*ডেলিভারি:* ' + da + '\n*পেমেন্ট:* ' + pm + '\n';
   if (tx) m += '*TrxID:* ' + tx + '\n';
   m += '\n*পণ্য:*\n' + cart.map(x => '- ' + x.n + ' (' + x.q + ' টি) = ' + (x.p * x.q) + '৳').join('\n') + '\n\n*সর্বমোট:* ' + tot + ' টাকা';
-  window.open('https://wa.me'/8801710412121 + encodeURIComponent(m), '_blank');
-}
+  window.location.href = 'https://whatsapp.com' + encodeURIComponent(m);
+
 
 showProducts(items);
 </script>
